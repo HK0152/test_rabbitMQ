@@ -1,0 +1,5 @@
+# RabbitMQ data folder
+rabbitmq/
+
+# RabbitMQ related files
+*.log

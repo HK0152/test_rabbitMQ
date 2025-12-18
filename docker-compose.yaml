@@ -1,0 +1,31 @@
+services:
+  rabbitmq:
+    # -management を付与したイメージの場合、15672ポートでManagement Plugin(Web UIのようなもの)が利用できるようになる
+    # Management Pluginのドキュメント: https://www.rabbitmq.com/management.html
+    # イメージは現時点で最新のものを指定している
+    image: rabbitmq:3.11.7-management
+    container_name: rabbitmq
+    hostname: rabbitmq
+    ports:
+      - 5672:5672
+      - 15672:15672
+    # ユーザ名/パスワードの設定
+    # 特に設定しない場合、guest/guestが暗黙的に設定される
+    environment:
+      - RABBITMQ_DEFAULT_USER=root
+      - RABBITMQ_DEFAULT_PASS=password
+    # データの永続化
+    volumes:
+      - ./rabbitmq/data:/var/lib/rabbitmq
+
+  web:
+    build: .
+    container_name: web
+    depends_on:
+      - rabbitmq
+    ports:
+      - "3000:3000"
+
+networks:
+  default:
+    driver: bridge
